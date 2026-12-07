@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Smart Incubator{% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    
+
+    <section class="section-title">
+        <h2>Tổng quan lồng ấp</h2>
+        <p>Theo dõi trạng thái hoạt động của hệ thống</p>
+    </section>
+
+    <section class="card-grid">
+
+        <div class="info-card">
+            <div class="card-icon">🌡️</div>
+            <h3>Nhiệt độ</h3>
+
+            <div class="value" id="temperature">-- °C</div>
+            <p id="temperature-message">Đang chờ dữ liệu</p>
+        </div>
+
+        <div class="info-card">
+            <div class="card-icon">💧</div>
+            <h3>Độ ẩm</h3>
+
+            <div class="value" id="humidity">-- %</div>
+            <p id="humidity-message">Đang chờ dữ liệu</p>
+        </div>
+
+        <div class="info-card">
+            <div class="card-icon">🌬️</div>
+            <h3>Quạt</h3>
+
+            <div class="value" id="fan-status">Đang tắt</div>
+        </div>
+
+        <div class="info-card">
+            <div class="card-icon">🔥</div>
+            <h3>Hệ thống sưởi</h3>
+
+            <div class="value" id="heater-status">Đang tắt</div>
+        </div>
+
+    </section>
+
+    <section class="card-grid secondary-grid">
+
+        <div class="info-card">
+            <h3>Chế độ hoạt động</h3>
+            <div class="value" id="mode">AUTO</div>
+        </div>
+
+        <div class="info-card">
+            <h3>Nhiệt độ cài đặt V5</h3>
+            <div class="value" id="target-temperature">Đang tải...</div>
+            <p>Ngưỡng nhiệt độ dùng chung cho quạt và sưởi</p>
+        </div>
+
+    </section>
+
+    <div class="connection-status" id="connection-status">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="connection-text">Đang kiểm tra kết nối ESP32...</span>
+    </div>
+
+    <div class="last-update">
+        Lần cập nhật gần nhất:
+        <span id="last-update">Chưa có dữ liệu</span>
+    </div>
+
+    <footer>
+        Smart Incubator IoT – Graduation Project
+    </footer>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

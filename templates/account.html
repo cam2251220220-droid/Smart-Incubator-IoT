@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block title %}Tài khoản - Smart Incubator{% endblock %}
+
+{% block content %}
+
+<div class="account-page">
+
+    <section class="section-title">
+        <h2>Tài khoản người dùng</h2>
+        <p>Quản lý thông tin cá nhân và bảo mật tài khoản</p>
+    </section>
+
+    <div class="account-grid">
+
+        <!-- Thông tin cá nhân -->
+        <section class="account-card">
+
+            <div class="account-card-header">
+                <h3>Thông tin cá nhân</h3>
+                <p>Cập nhật thông tin tài khoản của bạn</p>
+            </div>
+
+            <form id="profileForm">
+
+                <div class="account-field">
+                    <label for="fullName">Họ và tên</label>
+                    <input
+                        type="text"
+                        id="fullName"
+                        name="full_name"
+                        placeholder="Nhập họ và tên"
+                        required
+                    >
+                </div>
+
+                <div class="account-field">
+                    <label for="email">Email</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Nhập email"
+                        required
+                    >
+                </div>
+
+                <div class="account-field">
+                    <label>Ngày đăng ký</label>
+                    <input
+                        type="text"
+                        id="createdAt"
+                        readonly
+                    >
+                </div>
+
+                <button type="submit" class="account-button">
+                    Lưu thông tin
+                </button>
+
+                <p id="profileMessage" class="account-message"></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- Đổi mật khẩu -->
+        <section class="account-card">
+
+            <div class="account-card-header">
+                <h3>Đổi mật khẩu</h3>
+                <p>Thay đổi mật khẩu để bảo vệ tài khoản</p>
+            </div>
+
+            <form id="passwordForm">
+
+                <div class="account-field">
+                    <label for="currentPassword">Mật khẩu hiện tại</label>
+                    <input
+                        type="password"
+                        id="currentPassword"
+                        required
+                        autocomplete="current-password"
+                    >
+                </div>
+
+                <div class="account-field">
+                    <label for="newPassword">Mật khẩu mới</label>
+                    <input
+                        type="password"
+                        id="newPassword"
+                        minlength="8"
+                        required
+                        autocomplete="new-password"
+                    >
+                </div>
+
+                <div class="account-field">
+                    <label for="confirmPassword">Xác nhận mật khẩu mới</label>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        minlength="8"
+                        required
+                        autocomplete="new-password"
+                    >
+                </div>
+
+                <button type="submit" class="account-button">
+                    Đổi mật khẩu
+                </button>
+
+                <p id="passwordMessage" class="account-message"></p>
+
+            </form>
+
+        </section>
+
+    </div>
+
+    <section class="account-card account-security">
+        <h3>Thông tin bảo mật</h3>
+        <p>
+            Mật khẩu được mã hóa trước khi lưu vào cơ sở dữ liệu.
+            Không chia sẻ mật khẩu tài khoản với người khác.
+        </p>
+    </section>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/account.js') }}"></script>
+{% endblock %}

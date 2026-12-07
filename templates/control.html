@@ -1,0 +1,147 @@
+
+{% extends "base.html" %}
+
+{% block title %}Điều khiển | Smart Incubator{% endblock %}
+
+{% block content %}
+
+<div class="page-title">
+    <h2>Điều khiển lồng ấp</h2>
+    <p>Quản lý chế độ hoạt động và các thiết bị trong lồng ấp.</p>
+</div>
+
+
+<!-- MODE -->
+<section class="control-section">
+
+    <div class="section-title">
+        <h3>Chế độ hoạt động</h3>
+        <p>Lựa chọn phương thức điều khiển hệ thống.</p>
+    </div>
+
+    <div class="mode-grid">
+
+        <button class="mode-card active"
+                id="autoButton"
+                onclick="sendMode('AUTO')">
+
+            <span class="mode-icon">⚙️</span>
+            <strong>AUTO</strong>
+            <small>Điều khiển tự động</small>
+
+        </button>
+
+        <button class="mode-card"
+                id="manualButton"
+                onclick="sendMode('MANUAL')">
+
+            <span class="mode-icon">✋</span>
+            <strong>MANUAL</strong>
+            <small>Điều khiển thủ công</small>
+
+        </button>
+
+    </div>
+
+    <div class="notice-box" id="modeMessage">
+        Đang tải trạng thái chế độ...
+    </div>
+
+</section>
+
+
+<!-- DEVICES -->
+<section class="control-section">
+
+    <div class="section-title">
+        <h3>Điều khiển thiết bị</h3>
+        <p>Chỉ có thể thao tác bật/tắt khi hệ thống ở chế độ MANUAL.</p>
+    </div>
+
+    <div class="device-control-grid">
+
+        <!-- FAN -->
+        <div class="control-card">
+
+            <div class="control-card-header">
+                <div>
+                    <h4>Quạt thông gió</h4>
+                    <p>Fan</p>
+                </div>
+
+                <span class="control-icon">🌀</span>
+            </div>
+
+            <div class="control-state" id="fanCurrentStatus">
+                Chưa xác định
+            </div>
+
+            <div class="control-buttons">
+
+                <button class="device-button on-button"
+                        id="fanOnButton"
+                        onclick="sendDeviceCommand('FAN', 'ON')"
+                        disabled>
+                    Bật quạt
+                </button>
+
+                <button class="device-button off-button"
+                        id="fanOffButton"
+                        onclick="sendDeviceCommand('FAN', 'OFF')"
+                        disabled>
+                    Tắt quạt
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- HEATER -->
+        <div class="control-card">
+
+            <div class="control-card-header">
+                <div>
+                    <h4>Hệ thống sưởi</h4>
+                    <p>Heater</p>
+                </div>
+
+                <span class="control-icon">🔥</span>
+            </div>
+
+            <div class="control-state" id="heaterCurrentStatus">
+                Chưa xác định
+            </div>
+
+            <div class="control-buttons">
+
+                <button class="device-button on-button"
+                        id="heaterOnButton"
+                        onclick="sendDeviceCommand('HEATER', 'ON')"
+                        disabled>
+                    Bật sưởi
+                </button>
+
+                <button class="device-button off-button"
+                        id="heaterOffButton"
+                        onclick="sendDeviceCommand('HEATER', 'OFF')"
+                        disabled>
+                    Tắt sưởi
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="notice-box" id="deviceMessage"></div>
+
+</section>
+
+{% endblock %}
+
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/control.js') }}"></script>
+{% endblock %}

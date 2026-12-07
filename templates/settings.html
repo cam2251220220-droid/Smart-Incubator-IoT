@@ -1,0 +1,59 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h2>Cài đặt hệ thống</h2>
+    <p>Thiết lập thông số hoạt động của lồng ấp</p>
+</div>
+
+<div class="settings-card">
+
+    <div class="settings-header">
+        <h3>Nhiệt độ cài đặt V5</h3>
+        <p>Ngưỡng nhiệt độ dùng chung cho quạt và hệ thống sưởi</p>
+    </div>
+
+    <div class="temperature-display">
+        <span id="temperatureValue">
+            {{ "%.1f"|format(setting["target_temperature"]) if setting else "38.0" }}
+        </span>
+        <span>°C</span>
+    </div>
+
+    <div class="temperature-control">
+
+        <button type="button" id="decreaseButton">−</button>
+
+        <input
+            type="range"
+            id="temperatureSlider"
+            min="20"
+            max="45"
+            step="0.5"
+            value="{{ setting['target_temperature'] if setting else 38.0 }}"
+        >
+
+        <button type="button" id="increaseButton">+</button>
+
+    </div>
+
+    <div class="temperature-range">
+        <span>20°C</span>
+        <span>45°C</span>
+    </div>
+
+    <button type="button" id="saveSettingsButton" class="save-button">
+        Lưu cài đặt
+    </button>
+
+    <div id="settingsMessage" class="notice-box"></div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+{% endblock %}

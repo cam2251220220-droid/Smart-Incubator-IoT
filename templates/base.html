@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Smart Incubator{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+{% if session.get("user_id") %}
+<div class="app-container">
+
+    <header class="main-header">
+
+        <div class="brand">
+            <div class="brand-logo">🐣</div>
+
+            <div>
+                <h1>Smart Incubator</h1>
+                <p>Hệ thống giám sát lồng ấp thông minh IoT</p>
+            </div>
+        </div>
+
+        <div class="header-user">
+            <span>Xin chào, {{ session.get('full_name', 'Người dùng') }}</span>
+          <form action="{{ url_for('auth.logout') }}" method="POST" class="logout-form">
+    <button type="submit" class="logout-button">
+        Đăng xuất
+    </button>
+</form>
+        </div>
+
+    </header>
+
+
+    <nav class="main-nav">
+
+        <a href="{{ url_for('dashboard.home') }}">Tổng quan</a>
+
+        <a href="/control"
+           class="{% if request.path == '/control' %}active{% endif %}">
+            Điều khiển
+        </a>
+
+       <a href="{{ url_for('settings.settings_page') }}">Cài đặt</a>
+
+        <a href="{{ url_for('history.history_page') }}">Lịch sử</a>
+
+    <a href="{{ url_for('alerts.alerts_page') }}" class="nav-alert-link">
+    Cảnh báo
+    <span id="nav-alert-count" class="nav-alert-count" style="display: none;">0</span>
+    </a>
+
+        <a href="{{ url_for('account.account_page') }}">Tài khoản</a>
+
+    </nav>
+{% endif %}
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+
+    <footer class="main-footer">
+        Smart Incubator © 2026
+    </footer>
+
+</div>
+<script src="{{ url_for('static', filename='js/alert-badge.js') }}"></script>
+{% block scripts %}{% endblock %}
+
+</body>
+</html>

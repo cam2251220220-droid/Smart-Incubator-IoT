@@ -1,0 +1,146 @@
+
+{% extends "base.html" %}
+
+{% block title %}Lịch sử - Smart Incubator{% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    <section class="section-title">
+        <h2>Lịch sử hoạt động</h2>
+        <p>Theo dõi dữ liệu cảm biến và lịch sử điều khiển lồng ấp</p>
+    </section>
+
+    <!-- Bộ lọc thời gian và xuất Excel -->
+    <section class="info-card history-filter">
+
+        <h3>Lọc dữ liệu theo thời gian</h3>
+
+        <div class="filter-controls">
+
+            <div>
+                <label for="startDate">Từ ngày</label>
+                <input type="date" id="startDate">
+            </div>
+
+            <div>
+                <label for="endDate">Đến ngày</label>
+                <input type="date" id="endDate">
+            </div>
+
+            <button type="button" id="filterButton">
+                Lọc dữ liệu
+            </button>
+
+            <button type="button" id="resetButton">
+                Làm mới
+            </button>
+
+            <button type="button"
+                    id="exportExcelButton"
+                    class="export-excel-button">
+                <span>↓</span>
+                Xuất Excel
+            </button>
+
+        </div>
+
+        <p id="historyMessage" role="status"></p>
+
+    </section>
+
+    <!-- Biểu đồ nhiệt độ -->
+    <section class="info-card history-chart-card">
+
+        <h3>Biểu đồ nhiệt độ</h3>
+
+        <div class="chart-container">
+            <canvas id="temperatureChart"></canvas>
+        </div>
+
+    </section>
+
+    <!-- Biểu đồ độ ẩm -->
+    <section class="info-card history-chart-card">
+
+        <h3>Biểu đồ độ ẩm</h3>
+
+        <div class="chart-container">
+            <canvas id="humidityChart"></canvas>
+        </div>
+
+    </section>
+
+    <!-- Bảng lịch sử cảm biến -->
+    <section class="info-card history-table-card">
+
+        <h3>Lịch sử cảm biến</h3>
+
+        <div class="table-responsive">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>STT</th>
+                        <th>Nhiệt độ (°C)</th>
+                        <th>Độ ẩm (%)</th>
+                        <th>Thời gian</th>
+                    </tr>
+                </thead>
+
+                <tbody id="sensorHistory">
+                    <tr>
+                        <td colspan="4">Đang tải dữ liệu...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+        <div id="sensorPagination"></div>
+
+    </section>
+
+    <!-- Lịch sử điều khiển -->
+    <section class="info-card history-table-card">
+
+        <h3>Lịch sử điều khiển</h3>
+
+        <div class="table-responsive">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Mã lệnh</th>
+                        <th>Thiết bị</th>
+                        <th>Giá trị</th>
+                        <th>Trạng thái</th>
+                        <th>Thời gian</th>
+                    </tr>
+                </thead>
+
+                <tbody id="commandHistory">
+                    <tr>
+                        <td colspan="5">Đang tải dữ liệu...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+        <div id="commandPagination"></div>
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="{{ url_for('static', filename='js/history.js') }}"></script>
+
+{% endblock %}

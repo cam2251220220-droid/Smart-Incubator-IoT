@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Cảnh báo - Smart Incubator{% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    <section class="section-title">
+        <h2>Cảnh báo hệ thống</h2>
+        <p>Theo dõi các sự cố và trạng thái bất thường của lồng ấp</p>
+    </section>
+
+    <section class="card-grid secondary-grid">
+
+        <div class="info-card">
+            <h3>Tổng cảnh báo chưa đọc</h3>
+            <div class="value" id="unreadCount">0</div>
+        </div>
+
+        <div class="info-card">
+            <h3>Cảnh báo đang diễn ra</h3>
+            <div class="value" id="activeCount">0</div>
+        </div>
+
+        <div class="info-card">
+            <h3>Trạng thái thông báo</h3>
+            <div class="value" id="alertStatus">Bình thường</div>
+        </div>
+
+    </section>
+
+    <section class="info-card alert-list-card">
+
+        <div class="alert-toolbar">
+            <h3>Danh sách cảnh báo</h3>
+
+            <button id="readAllButton" type="button">
+                Đánh dấu tất cả đã đọc
+            </button>
+        </div>
+
+        <div class="alert-filters">
+
+            <button class="filter-button active" data-status="ALL">
+                Tất cả
+            </button>
+
+            <button class="filter-button" data-status="UNREAD">
+                Chưa đọc
+            </button>
+
+            <button class="filter-button" data-status="READ">
+                Đã đọc
+            </button>
+
+            <button class="filter-button" data-status="ACTIVE">
+                Đang diễn ra
+            </button>
+
+            <button class="filter-button" data-status="RESOLVED">
+                Đã khắc phục
+            </button>
+
+        </div>
+
+        <div id="alertList">
+            <p>Đang tải cảnh báo...</p>
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/alerts.js') }}"></script>
+{% endblock %}
